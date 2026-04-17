@@ -16,8 +16,8 @@ Before starting, you need three pieces of information:
 ### 1. MongoDB Connection String
 You should have saved:
 - **MongoDB Username**: `curalink_user`
-- **MongoDB Password**: Your password (you chose this)
-- **Full Connection String Format**: `mongodb+srv://curalink_user:YOUR_PASSWORD_HERE@cluster0.w9nqeai.mongodb.net/?appName=Cluster0`
+- **MongoDB Password**: [Use your own MongoDB password]
+- **Full Connection String Format**: `mongodb+srv://curalink_user:<your_password>@cluster0.w9nqeai.mongodb.net/?appName=Cluster0`
 
 ### 2. Groq API Key
 - Go to: https://console.groq.com/keys
