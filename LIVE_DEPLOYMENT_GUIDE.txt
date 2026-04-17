@@ -1,0 +1,201 @@
+# CURALINK LIVE DEPLOYMENT - COMPLETE SETUP GUIDE
+
+## 🚀 QUICK SUMMARY
+
+Your CuraLink application is ready to deploy! Follow these exact steps to get a live demo link for your hackathon instructor.
+
+**Expected Timeline**: ~20-30 minutes total
+**Final URL**: `https://curalink.vercel.app` (or your custom Vercel domain)
+
+---
+
+## 📋 WHAT YOU NEED (GATHER THESE FIRST)
+
+Before starting, you need three pieces of information:
+
+### 1. MongoDB Connection String
+You should have saved:
+- **MongoDB Username**: `curalink_user`
+- **MongoDB Password**: Your password (you chose this)
+- **Full Connection String Format**: `mongodb+srv://curalink_user:YOUR_PASSWORD_HERE@cluster0.w9nqeai.mongodb.net/?appName=Cluster0`
+
+### 2. Groq API Key
+- Go to: https://console.groq.com/keys
+- Create a key or copy an existing one
+- It looks like: `gsk_...` (keep it private!)
+
+### 3. GitHub Account
+- Your repo: https://github.com/ShauryaYadavofficial/CURALINK
+
+---
+
+## STEP-BY-STEP DEPLOYMENT
+
+### ✅ STEP 1: Push Code to GitHub
+
+Open Terminal/PowerShell in your CuraLink project folder and run:
+
+```bash
+cd d:\work\assignments\Hackthon\curalink
+git status
+git add .
+git status
+git commit -m "Deploy to production - ready for Vercel"
+git push origin main
+```
+
+**Verify**: Go to https://github.com/ShauryaYadavofficial/CURALINK and confirm your latest commit is there.
+
+---
+
+### ✅ STEP 2: Deploy Backend to Render
+
+#### A. Create Web Service
+1. Go to https://render.com
+2. Click **New** → **Web Service**
+3. Connect your GitHub repo (authorize if needed)
+4. Find and select `CURALINK` repository
+
+#### B. Configure Deployment Settings
+
+| Field | Value |
+|-------|-------|
+| Name | `curalink-backend` |
+| Environment | `Node` |
+| Root Directory | `server` |
+| Build Command | `npm install` |
+| Start Command | `node index.js` |
+
+#### C. Add Environment Variables
+1. Click **Advanced**
+2. Add these variables (fill in your actual values):
+
+| Key | Value |
+|-----|-------|
+| `MONGO_URI` | `mongodb+srv://curalink_user:YOUR_PASSWORD@cluster0.w9nqeai.mongodb.net/?appName=Cluster0` |
+| `GROQ_API_KEY` | `YOUR_GROQ_API_KEY` |
+| `PORT` | `10000` |
+| `CLIENT_URL` | `https://curalink.vercel.app` |
+
+3. Click **Create Web Service**
+
+#### D. Wait for Deployment
+- Render will build and deploy (~5 minutes)
+- You'll get a URL like: `https://curalink-backend-xxxxx.onrender.com`
+- **Save this URL** - you need it for the next step!
+
+#### E. Verify Backend
+Test the health endpoint:
+```
+https://curalink-backend-xxxxx.onrender.com/api/health
+```
+
+Should show: `{"status":"ok","timestamp":"2024-..."}`
+
+---
+
+### ✅ STEP 3: Deploy Frontend to Vercel
+
+#### A. Create Project
+1. Go to https://vercel.com
+2. Click **Add New** → **Project**
+3. Import your GitHub repository
+4. Search for `CURALINK` and select it
+
+#### B. Configure Settings
+- **Framework**: React
+- **Root Directory**: `client`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+
+#### C. Add Environment Variable
+Click **Environment Variables** and add:
+
+| Key | Value |
+|-----|-------|
+| `REACT_APP_API_URL` | `https://curalink-backend-xxxxx.onrender.com` |
+
+(Replace `xxxxx` with your Render backend URL from Step 2)
+
+#### D. Deploy
+Click **Deploy** and wait ~3-5 minutes
+
+#### E. Get Your Live URL
+Once deployed, Vercel shows your live URL:
+```
+https://curalink.vercel.app
+```
+
+**This is your DEMO LINK!**
+
+---
+
+### ✅ STEP 4: Test Your App
+
+1. Open https://curalink.vercel.app in your browser
+2. Enter a patient name
+3. Enter a disease (e.g., "Parkinson's Disease")
+4. Ask a question (e.g., "What are the latest treatments?")
+5. Verify you get a response from the backend
+6. Test PDF export feature
+
+---
+
+## 🎉 SUCCESS!
+
+Your live demo link for your instructor:
+```
+https://curalink.vercel.app
+```
+
+---
+
+## ⚠️ TROUBLESHOOTING
+
+### Backend not responding?
+- Check Render logs: https://dashboard.render.com
+- Verify environment variables are set correctly
+- Test health endpoint: `https://curalink-backend-xxxxx.onrender.com/api/health`
+
+### Frontend shows "Cannot reach server"?
+- Check browser console (F12 → Console)
+- Verify `REACT_APP_API_URL` on Vercel matches your Render URL
+- Make sure Render backend is running (check Render dashboard)
+
+### CORS errors?
+- Make sure `CLIENT_URL` on Render is set to your Vercel URL
+- Example: `https://curalink.vercel.app`
+
+### API Keys not working?
+- Double-check Groq API key is correct in Render environment variables
+- Verify MongoDB connection string is exactly right (including password)
+- Test each credential separately on their respective platforms
+
+---
+
+## 📞 HELPFUL LINKS
+
+- **Render Documentation**: https://render.com/docs
+- **Vercel Documentation**: https://vercel.com/docs
+- **MongoDB Connection Help**: https://www.mongodb.com/docs/atlas/
+- **Groq API Docs**: https://console.groq.com/docs
+
+---
+
+## 🔒 SECURITY NOTES
+
+✅ Good practices:
+- Never commit `.env` files
+- Rotate API keys after hackathon
+- Use Render/Vercel environment variables, not .env files
+- Keep MongoDB password safe
+
+⚠️ Don't:
+- Share your API keys publicly
+- Commit credentials to GitHub
+- Use same API key for multiple projects
+- Leave demo app running forever (will use API credits)
+
+---
+
+**Your CuraLink is ready for the world! Good luck with your hackathon demo! 🚀**
